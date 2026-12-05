@@ -9,23 +9,25 @@
 <meta property="og:url" content="https://lf71dc.online/">
 <meta property="og:title" content="LF71DC · Rendez-vous en 2027">
 <meta property="og:description" content="Le Jodel D112 F-PIIM pour X-Plane, avec le concours de l'Aéro-Club du Bassin Minier.">
-<meta property="og:image" content="https://lf71dc.online/media/attente_fpiim.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#050505">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="canonical" href="https://lf71dc.online/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Page d'attente LF71DC (site en pause). Memes couleurs et polices que le site : nuit de hangar, fuselage blanc
-   casse, rouge du capot, lisere tricolore. Source : site/attente/, publiee dans www/ par site/build_attente.py. */
+/* Page d'attente LF71DC (site en pause). Fond noir cinematique : halo de projecteur, vignettage, grain de film,
+   reflet anamorphique derriere le titre. Memes couleurs et polices que le site.
+   Source : site/attente/, publiee dans www/ par site/build_attente.py. */
 :root {
-  --night: #0d0c0c;
+  --black: #050505;
   --hull: #ece8e1;
   --navy: #1b1f2c;
   --red: #c8202e;
   --red-hot: #e2343f;
   --blue: #2c4a96;
+  --blue-hot: #6f90de;
   --steel: #8e8a84;
   --tri: linear-gradient(90deg, var(--blue) 0 33.34%, var(--hull) 33.34% 66.67%, var(--red) 66.67% 100%);
   --f-kin: "Anybody", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -37,66 +39,90 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--night); color: var(--hull); font: 400 1rem/1.55 var(--f-text);
+body { background: var(--black); color: var(--hull); font: 400 1rem/1.55 var(--f-text);
        min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
-.mono { font-family: var(--f-mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
+.mono { font-family: var(--f-mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--steel); }
 
-.hero { position: relative; flex: 1; min-height: 74vh; min-height: 74svh; display: flex; flex-direction: column;
-        justify-content: space-between; overflow: hidden; isolation: isolate; }
-.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 28% 45%; z-index: -2; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
-               background: linear-gradient(180deg, rgba(13, 12, 12, .6) 0%, rgba(13, 12, 12, 0) 20%,
-                                           rgba(13, 12, 12, 0) 48%, rgba(13, 12, 12, .94) 100%); }
-.top { display: flex; justify-content: space-between; align-items: center; gap: 16px;
-       padding: 20px var(--gr) 0 var(--gl); }
+/* ------------------------------------------------ ecran noir */
+.hero { position: relative; flex: 1; min-height: 78vh; min-height: 78svh; display: flex; flex-direction: column;
+        overflow: hidden; isolation: isolate;
+        background:
+          radial-gradient(60% 46% at 50% -6%, rgba(150, 168, 196, .20), rgba(150, 168, 196, 0) 70%),   /* projecteur */
+          radial-gradient(48% 30% at 50% 64%, rgba(200, 32, 46, .10), rgba(200, 32, 46, 0) 72%),      /* lueur rouge */
+          var(--black); }
+.hero::before {                                         /* faisceau du projecteur, a peine visible */
+  content: ""; position: absolute; z-index: -2; left: 50%; top: -8%; width: 70vmax; height: 120%;
+  transform: translateX(-50%);
+  background: conic-gradient(from 180deg at 50% 0%, transparent 168deg, rgba(190, 205, 230, .045) 176deg,
+                             rgba(190, 205, 230, .07) 180deg, rgba(190, 205, 230, .045) 184deg, transparent 192deg);
+  filter: blur(6px); }
+.hero::after {                                          /* vignettage */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, .75) 100%); }
+.grain { position: fixed; inset: -50%; z-index: 5; pointer-events: none; opacity: .085; mix-blend-mode: screen;
+         background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.25'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+         animation: grain 1s steps(6) infinite; }
+@keyframes grain {
+  0% { transform: translate(0, 0); } 17% { transform: translate(-3%, 2%); } 33% { transform: translate(2%, -4%); }
+  50% { transform: translate(-4%, -1%); } 67% { transform: translate(3%, 3%); } 83% { transform: translate(-1%, 4%); }
+  100% { transform: translate(0, 0); } }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px var(--gr) 0 var(--gl); }
 .brand { font-family: var(--f-kin); font-variation-settings: "wdth" 130, "wght" 800; font-size: 1.05rem;
          letter-spacing: .04em; display: inline-flex; align-items: center; gap: 10px; }
 .flag { width: 21px; height: 3px; background: var(--tri); border-radius: 1px; }
 
-.title { padding: 0 var(--gr) clamp(28px, 6vh, 64px) var(--gl); }
-h1 { font-family: var(--f-kin); font-variation-settings: "wdth" 78, "wght" 860; font-weight: 860;
-     font-size: clamp(3.4rem, 11.5vw, 10.5rem); line-height: .84; margin: 0; letter-spacing: -.012em; }
-h1 .y { color: var(--red-hot); }
+.title { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+         padding: 6vh var(--gr) 8vh var(--gl); position: relative; }
+h1 { position: relative; font-family: var(--f-kin); font-variation-settings: "wdth" 78, "wght" 860; font-weight: 860;
+     font-size: clamp(3.3rem, 11vw, 10rem); line-height: .86; margin: 0; letter-spacing: -.012em;
+     text-shadow: 0 0 40px rgba(236, 232, 225, .08); }
 h1 .l { display: block; }
-.sub { margin: 18px 0 0; max-width: 36ch; font-size: clamp(1.02rem, 1.6vw, 1.22rem); color: #d3cec6; }
+h1 .y { color: var(--red-hot); text-shadow: 0 0 34px rgba(226, 52, 63, .35); }
+.streak { position: absolute; left: 50%; top: 52%; width: min(120vw, 1500px); height: 2px; transform: translate(-50%, -50%);
+          background: linear-gradient(90deg, transparent, rgba(111, 144, 222, .0) 8%, rgba(111, 144, 222, .55) 50%,
+                                      rgba(111, 144, 222, 0) 92%, transparent);
+          filter: blur(1.2px); z-index: -1; opacity: .55; animation: streak 7s ease-in-out infinite; }
+.streak::after { content: ""; position: absolute; inset: -7px 18%; border-radius: 50%;
+                 background: radial-gradient(closest-side, rgba(111, 144, 222, .22), transparent); filter: blur(6px); }
+@keyframes streak { 0%, 100% { opacity: .35; } 50% { opacity: .7; } }
+.sub { margin: clamp(18px, 3vh, 30px) 0 0; max-width: 40ch; font-size: clamp(1.02rem, 1.6vw, 1.22rem); color: #c9c4bb; }
+.rule { width: 64px; height: 3px; margin: clamp(18px, 3vh, 28px) auto 0; background: var(--tri); border-radius: 2px; opacity: .9; }
 
-.acbm { background: var(--hull); color: var(--navy); border-top: 4px solid var(--red); }
+/* apparition en fondu, comme un debut de film */
+.fade { animation: fadein 1.6s cubic-bezier(.2, .7, .2, 1) both; }   /* sans animation : texte visible d'office */
+.d1 { animation-delay: .25s; } .d2 { animation-delay: .7s; } .d3 { animation-delay: 1.2s; }
+@keyframes fadein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ------------------------------------------------ partenaire */
+.acbm { background: var(--hull); color: var(--navy); border-top: 4px solid var(--red); position: relative; z-index: 6; }
 .acbm .in { max-width: 1320px; margin: 0 auto; padding: 20px var(--gr) 20px var(--gl);
             display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; }
 .acbm p { margin: 0; font-family: var(--f-kin); font-variation-settings: "wdth" 108, "wght" 720;
           font-size: clamp(1.15rem, 2.3vw, 1.6rem); line-height: 1.15; }
 .acbm img { height: clamp(58px, 9vw, 88px); width: auto; display: block; }
-footer { padding: 14px var(--gr) 16px var(--gl); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+footer { padding: 14px var(--gr) 16px var(--gl); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+         position: relative; z-index: 6; background: var(--black); }
 
 @media (max-width: 480px) { .top .mono { display: none; } }
-
-/* ecran large : la photo entiere en bandeau, le titre dessous sur une ligne (en surimpression il cachait l'avion) */
-@media (orientation: landscape) and (min-width: 700px) {
-  .hero { flex: none; min-height: 0; display: block; }
-  .hero img { position: relative; display: block; height: min(56.25vw, 58vh); object-position: 50% 58%; }
-  .hero::after { bottom: auto; height: min(56.25vw, 58vh);
-                 background: linear-gradient(180deg, rgba(13, 12, 12, .55) 0%, rgba(13, 12, 12, 0) 16%,
-                                             rgba(13, 12, 12, 0) 78%, var(--night) 100%); }
-  .top { position: absolute; top: 0; left: 0; right: 0; }
-  .title { padding-top: clamp(4px, 1.5vh, 18px); padding-bottom: clamp(22px, 4vh, 44px); }
-  h1 { font-size: clamp(3.2rem, 7.4vw, 8.4rem); line-height: .9; }
-  h1 .l { display: inline; }
-  .sub { margin-top: 12px; max-width: none; }
-  body { justify-content: space-between; }
+@media (orientation: landscape) and (min-width: 900px) { h1 .l { display: inline; } h1 { font-size: clamp(3.3rem, 8vw, 9rem); } }
+@media (prefers-reduced-motion: reduce) {
+  .grain, .streak { animation: none; }
+  .fade { animation: none; }
 }
 </style>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
 <main class="hero">
-  <img src="media/attente_fpiim.jpg" width="1920" height="1080"
-       alt="Le Jodel D112 F-PIIM, capot rouge marqué 57, vu de trois quarts avant dans la pénombre du hangar">
   <header class="top">
     <span class="brand"><span class="flag" aria-hidden="true"></span>LF71DC</span>
     <span class="mono">Jodel D112 · F-PIIM · X-Plane</span>
   </header>
   <div class="title">
-    <h1><span class="l">Rendez-vous</span> <span class="l">en <span class="y">2027</span></span></h1>
-    <p class="sub">Le Jodel D112 F-PIIM pour X-Plane est au hangar.</p>
+    <h1 class="fade d1"><span class="streak" aria-hidden="true"></span><span class="l">Rendez-vous</span> <span class="l">en <span class="y">2027</span></span></h1>
+    <p class="sub fade d2">Le Jodel D112 F-PIIM pour X-Plane est au hangar.</p>
+    <div class="rule fade d3" aria-hidden="true"></div>
   </div>
 </main>
 <section class="acbm" aria-label="Partenaire">
