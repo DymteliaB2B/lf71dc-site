@@ -9,7 +9,11 @@
 <meta property="og:url" content="https://lf71dc.online/">
 <meta property="og:title" content="LF71DC · Rendez-vous en 2027">
 <meta property="og:description" content="Le Jodel D112 F-PIIM pour X-Plane, avec le concours de l'Aéro-Club du Bassin Minier.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://lf71dc.online/media/soleil_og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le Jodel D112 F-PIIM en silhouette devant le soleil couchant">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050505">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="canonical" href="https://lf71dc.online/">
@@ -18,7 +22,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Page d'attente LF71DC (site en pause). Fond noir cinematique : halo de projecteur, vignettage, grain de film,
-   reflet anamorphique derriere le titre. Memes couleurs et polices que le site.
+   reflet anamorphique derriere le titre ; au-dessus du titre, l'ecran 2,39:1 du F-PIIM dans le soleil couchant
+   (images faites par site/attente_image.py). Memes couleurs et polices que le site.
    Source : site/attente/, publiee dans www/ par site/build_attente.py. */
 :root {
   --black: #050505;
@@ -73,7 +78,16 @@ body { background: var(--black); color: var(--hull); font: 400 1rem/1.55 var(--f
 .flag { width: 21px; height: 3px; background: var(--tri); border-radius: 1px; }
 
 .title { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-         padding: 6vh var(--gr) 8vh var(--gl); position: relative; }
+         padding: 3vh var(--gr) 6vh var(--gl); position: relative; }
+
+/* ------------------------------------------------ ecran : le F-PIIM dans le soleil couchant (rendu Blender 2,39:1) */
+.ecran { position: relative; margin: 0 0 clamp(24px, 4.5vh, 52px); width: min(100%, 1680px, calc(54vh * 2.388)); }
+.ecran img { display: block; width: 100%; height: auto; }
+.ecran::before {                                        /* la lueur du soleil deborde un peu sur le noir */
+  content: ""; position: absolute; inset: -14% -5%; z-index: -1; pointer-events: none;
+  background: radial-gradient(48% 50% at 54% 50%, rgba(232, 128, 40, .26), rgba(232, 128, 40, 0) 72%);
+  filter: blur(24px); }
+@media (max-width: 700px) { .ecran { width: calc(100% + var(--gl) + var(--gr)); } }   /* bord a bord sur telephone */
 h1 { position: relative; font-family: var(--f-kin); font-variation-settings: "wdth" 78, "wght" 860; font-weight: 860;
      font-size: clamp(3.3rem, 11vw, 10rem); line-height: .86; margin: 0; letter-spacing: -.012em;
      text-shadow: 0 0 40px rgba(236, 232, 225, .08); }
@@ -91,7 +105,7 @@ h1 .y { color: var(--red-hot); text-shadow: 0 0 34px rgba(226, 52, 63, .35); }
 
 /* apparition en fondu, comme un debut de film */
 .fade { animation: fadein 1.6s cubic-bezier(.2, .7, .2, 1) both; }   /* sans animation : texte visible d'office */
-.d1 { animation-delay: .25s; } .d2 { animation-delay: .7s; } .d3 { animation-delay: 1.2s; }
+.d1 { animation-delay: .25s; } .d2 { animation-delay: .7s; } .d3 { animation-delay: 1.2s; } .d4 { animation-delay: 1.5s; }
 @keyframes fadein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 /* ------------------------------------------------ partenaire */
@@ -120,9 +134,15 @@ footer { padding: 14px var(--gr) 16px var(--gl); display: flex; justify-content:
     <span class="mono">Jodel D112 · F-PIIM · X-Plane</span>
   </header>
   <div class="title">
-    <h1 class="fade d1"><span class="streak" aria-hidden="true"></span><span class="l">Rendez-vous</span> <span class="l">en <span class="y">2027</span></span></h1>
-    <p class="sub fade d2">Le Jodel D112 F-PIIM pour X-Plane est au hangar.</p>
-    <div class="rule fade d3" aria-hidden="true"></div>
+    <figure class="ecran fade d1">
+      <img src="media/soleil_2560.jpg"
+           srcset="media/soleil_1280.jpg 1280w, media/soleil_1920.jpg 1920w, media/soleil_2560.jpg 2560w, media/soleil_3840.jpg 3840w"
+           sizes="(min-width: 1820px) 1680px, 92vw" width="2560" height="1072" fetchpriority="high" decoding="async"
+           alt="Le Jodel D112 F-PIIM en silhouette devant le soleil couchant (rendu 3D)">
+    </figure>
+    <h1 class="fade d2"><span class="streak" aria-hidden="true"></span><span class="l">Rendez-vous</span> <span class="l">en <span class="y">2027</span></span></h1>
+    <p class="sub fade d3">Le Jodel D112 F-PIIM pour X-Plane est au hangar.</p>
+    <div class="rule fade d4" aria-hidden="true"></div>
   </div>
 </main>
 <section class="acbm" aria-label="Partenaire">
